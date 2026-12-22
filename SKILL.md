@@ -1,11 +1,22 @@
 ---
 name: annual-review-coach
+version: "1.0.0"
+author: "新变量商业俱乐部"
+display_name: "年末述职辅导专家"
+display_name_en: "Annual Review Coach"
 description: >-
   Use this skill when coaching someone on an annual performance review (年末述职),
   restructuring a review PPT and speech script, or turning 1-on-1 coaching notes
   and multi-version draft decks into a high-impact executive presentation.
   Version 1.0 specializes in the "Breakthrough / Underdog Turnaround" playbook
   (业绩超预期突破/逆袭型述职) under strict time limits (e.g., 4–10 minutes).
+description_zh: "基于实战 1 对 1 辅导提炼的年末述职重构 Skill（v1.0 逆袭突破剧本）：通过局势扫描、历史废稿考古、英雄叙事重构、评委红队压测与精准控时编排，把工作流水账改造成有戏剧张力、逻辑防弹的高管述职 PPT 与逐字稿。"
+description_en: "A practical 1-on-1 annual performance review coaching skill (v1.0 Breakthrough Playbook) that transforms flat work logs into dramatic, red-teamed, time-boxed executive review decks and scripts."
+examples_zh:
+  - "帮我用年末述职辅导专家重构这套 5 分钟述职，听众是新任业务大老板，历史版本 PPT 和复盘笔记都在这个文件夹里。"
+  - "我今年业绩大幅超预期，但改了多版 PPT 还是像流水账，帮我按逆袭剧本重构并做一轮评委红队压测。"
+examples_en:
+  - "Restructure my 5-minute annual review deck and script for a new executive leader using the Breakthrough Playbook."
 ---
 
 # 年末述职辅导专家（v1.0 · 逆袭突破剧本）
