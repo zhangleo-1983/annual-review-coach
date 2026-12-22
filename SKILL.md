@@ -1,6 +1,6 @@
 ---
 name: annual-review-coach
-version: "1.0.0"
+version: "1.0.1"
 author: "新变量商业俱乐部"
 display_name: "年末述职辅导专家"
 display_name_en: "Annual Review Coach"
