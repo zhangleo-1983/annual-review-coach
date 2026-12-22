@@ -78,4 +78,7 @@ examples_en:
 在交付最终文件前，必须完成 3 项验证：
 - **口径一致**：所有图表、正文、逐字稿与 QA 中的数字完全符合用户锁定的基准口径。
 - **控时达标**：实测逐字稿总字数 ÷ 220 ≤ 目标分钟数。
-- **版面校验**：若生成了 `.pptx`，需用脚本校验所有页面元素无越界、每页备注非空。
+- **版面与控时脚本校验**：若生成了 `.pptx`，运行内置校验脚本 [scripts/validate_pptx.py](./scripts/validate_pptx.py) 检查所有页面元素无越界、每页备注非空且估算时长达标：
+  ```bash
+  python3 scripts/validate_pptx.py <path/to/deck.pptx> --target-minutes 4.5
+  ```

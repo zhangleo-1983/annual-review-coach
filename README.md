@@ -22,6 +22,8 @@ annual-review-coach/
 ├── SKILL.md                           # 核心 6 步辅导流水线与铁律
 ├── references/
 │   └── breakthrough-playbook.md       # 9页控时模板、3类王牌图表指令、红队QA手册
+├── scripts/
+│   └── validate_pptx.py               # .pptx 版面越界、备注非空与控时自动校验脚本
 └── README.md
 ```
 
