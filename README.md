@@ -33,7 +33,7 @@ annual-review-coach/
 
 ```bash
 # 安装到全局 Skills 目录
-git clone https://github.com/zhangleo1983-1773/annual-review-coach.git ~/.agents/skills/annual-review-coach
+git clone https://github.com/zhangleo-1983/annual-review-coach.git ~/.agents/skills/annual-review-coach
 ```
 
 ### Step 2：喂入全部素材（别删废稿！）
