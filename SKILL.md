@@ -17,6 +17,7 @@ examples_zh:
   - "我今年业绩大幅超预期，但改了多版 PPT 还是像流水账，帮我按逆袭剧本重构并做一轮评委红队压测。"
 examples_en:
   - "Restructure my 5-minute annual review deck and script for a new executive leader using the Breakthrough Playbook."
+  - "My performance greatly exceeded targets this year, but my review deck still reads like a flat work log—help me reframe it and run a red-team QA check."
 ---
 
 # 年末述职辅导专家（v1.0 · 逆袭突破剧本）
