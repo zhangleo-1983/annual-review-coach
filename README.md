@@ -24,6 +24,8 @@ annual-review-coach/
 │   └── breakthrough-playbook.md       # 9页控时模板、3类王牌图表指令、红队QA手册
 ├── scripts/
 │   └── validate_pptx.py               # .pptx 版面越界、备注非空与控时自动校验脚本
+├── tests/
+│   └── test_validate_pptx.py          # 控时边界与版面/备注回归测试
 └── README.md
 ```
 
@@ -48,6 +50,16 @@ git clone https://github.com/zhangleo-1983/annual-review-coach.git ~/.agents/ski
 
 - **第一轮**：确认局势诊断、锁定打架的数据口径、拍板重构大纲；
 - **第二轮**：直接输出可编辑 `.pptx`（每页自带演讲者备注）+ 自带排练倒计时器的 HTML/Markdown《逐字稿与 QA 提词本》。
+
+## 控时校验与回归测试
+
+5 分钟硬性上限对应 4.5 分钟排练目标：默认 220 字/分钟时，990 个计数单位恰好通过，991 个不通过。10 分钟上限的 8.5 分钟目标同理，最多 1,870 个计数单位。脚本按估算时长严格检查，不额外增加宽限时间；完整口播（含数字、缩写、停顿和换页）仍须现场计时。
+
+```bash
+python3 -m pip install python-pptx
+python3 scripts/validate_pptx.py <path/to/deck.pptx> --target-minutes 4.5
+python3 -m unittest discover -s tests -v
+```
 
 ## Roadmap
 

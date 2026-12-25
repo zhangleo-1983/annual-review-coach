@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import re
 import sys
 from pathlib import Path
@@ -19,6 +20,12 @@ def count_spoken_chars(text: str) -> int:
 
 
 def validate_pptx(pptx_path: Path, target_minutes: float | None = None, wpm: int = 220) -> int:
+    if wpm <= 0:
+        print("ERROR: Speaking pace must be positive.")
+        return 2
+    if target_minutes is not None and (not math.isfinite(target_minutes) or target_minutes <= 0):
+        print("ERROR: Target duration must be finite and positive.")
+        return 2
     if not pptx_path.exists():
         print(f"ERROR: File not found: {pptx_path}")
         return 2
@@ -52,7 +59,7 @@ def validate_pptx(pptx_path: Path, target_minutes: float | None = None, wpm: int
                     f"exceeds canvas ({slide_w:.2f}x{slide_h:.2f})"
                 )
 
-    est_minutes = total_chars / wpm if wpm > 0 else 0.0
+    est_minutes = total_chars / wpm
     print(f"Deck: {pptx_path.name}")
     print(f"Slides: {len(prs.slides)} | Canvas: {slide_w:.2f} x {slide_h:.2f} in")
     print(f"Spoken count: ~{total_chars} chars | Est. duration (@{wpm}/min): {est_minutes:.2f} min")
@@ -73,11 +80,11 @@ def validate_pptx(pptx_path: Path, target_minutes: float | None = None, wpm: int
         print("[PASS] All slides have non-empty speaker notes.")
 
     if target_minutes is not None:
-        if est_minutes > target_minutes + 0.15:
+        if est_minutes > target_minutes:
             ok = False
-            print(f"[FAIL] Estimated duration ({est_minutes:.2f}m) exceeds target ({target_minutes:.2f}m).")
+            print(f"[FAIL] Estimated duration ({est_minutes:.3f}m; {total_chars} counted units) exceeds target ({target_minutes:g}m).")
         else:
-            print(f"[PASS] Duration within target ({target_minutes:.2f}m).")
+            print(f"[PASS] Estimated duration within target ({target_minutes:g}m).")
 
     return 0 if ok else 1
 
